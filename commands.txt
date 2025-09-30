@@ -1,0 +1,20 @@
+# connect to vingilot
+sshuttle -x 132.187.15.2/32 -r vingilot 10.85.10.0/23 132.187.15.0/20 
+
+# sync 
+rsync -aP --exclude='.venv/' --exclude='.git/' /Users/juliusschneller/Desktop/NLP_Project/MLProject_LlmRag/ vingilot:/home/stud/schneller/projects/MLProject_LlmRag/
+
+rsync -aP --exclude='.venv/' --exclude='.git/' vingilot:/home/stud/schneller/projects/MLProject_LlmRag/ /Users/juliusschneller/Desktop/NLP_Project/MLProject_LlmRag/
+
+# Name of container
+export NAME=ls6-stud-registry.informatik.uni-wuerzburg.de/studschneller/mlproject_llmrag:0.0.1
+
+
+# kubernet
+kubectl -n studschneller delete -f projects/MLProject_LlmRag/job.yaml
+
+kubectl -n studschneller create -f projects/MLProject_LlmRag/job.yaml
+
+kubectl -n studschneller get pods
+
+kubectl -n studschneller logs -f test-job-9x82k  

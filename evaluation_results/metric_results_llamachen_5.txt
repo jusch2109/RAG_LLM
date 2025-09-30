@@ -1,0 +1,6 @@
+
+
+ ################## 
+ Metrics llamachen_5_epochs
+ Google bleu: {'google_bleu': 0.06587634868135815},
+ citations: 0.4069466044582685

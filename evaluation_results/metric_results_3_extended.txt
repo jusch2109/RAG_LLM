@@ -1,0 +1,6 @@
+
+
+ ################## 
+ Metrics tinyllama_3_epochs_extended
+ Google bleu: {'google_bleu': 0.11652693051256624},
+ citations: 0.43960601347848627
